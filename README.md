@@ -1,6 +1,12 @@
+[![make.fun · tiny-checkers-01-run-20261201](https://make.fun/badge/tiny-checkers-01-run-20261201.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+[![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/vienridehcm-art/makefun-tiny-checkers-01-run-20261201/rank.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+[![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/vienridehcm-art/makefun-tiny-checkers-01-run-20261201/reward.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+
+Built for [make.fun — tiny-checkers-01-run-20261201](https://make.fun/bounty/tiny-checkers-01-run-20261201). Referral: https://make.fun/r/vckb6aay
+
 # tiny-checkers-01 — engine cờ English draughts 4 KB
 
-## Engine (`main.py`, 4.077 byte, chỉ Python standard library)
+## Engine (`main.py`, 3.314 byte, chỉ Python standard library)
 
 - Bàn 32 ô đen; negamax alpha-beta + iterative deepening (sâu 2,4,6,8,10)
   theo **ngân sách node cố định 15.000 node/nước** — không theo đồng hồ,
@@ -11,13 +17,10 @@
   trung tâm. Bắt buộc ăn, ăn nhiều, ăn lùi (tốt), phong vua dừng lượt.
 - Không gọi model, không đọc file khác, không import ngoài stdlib.
 
-## Client protocol (tự suy từ mô tả, chưa có kit chính thức)
+## Client protocol (đúng kit chính thức)
 
-- `MAKEFUN_ENV_URL`: GET lấy trạng thái ván (JSON), POST `{"move": "c3d4"}`
-  để gửi nước đi (ăn nhiều quân: liệt kê cả dãy, vd `a3c5e7`).
-- Hiểu trạng thái dạng: `board` chuỗi 64 ký tự / list 32 / list 64,
-  `fen` PDN (`B:W...:B...`), `turn`/`to_move`, `legal_moves`,
-  `you_are`/`player_color`. Nếu POST gốc lỗi → thử `<url>/move`.
+- `MAKEFUN_ENV_URL`: POST `/game {}` lấy trạng thái ván; POST `/move {"game": n, "move": "c3d4"}` gửi nước đi (ăn dây: `a3c5e7`).
+- Trạng thái: trường `position` (32 ký tự + bên đi), `status`, `legal_moves`, `game`, `colour`.
 - Chạy: `MAKEFUN_ENV_URL=http://... python3 main.py`
   (không có biến môi trường thì thoát ngay, không làm gì).
 
@@ -39,4 +42,4 @@
 - Đấu ref alpha-beta sâu 4 (chỉ chất quân): thắng 8/8 (ballot ngẫu nhiên).
 - Đấu random 10/10, greedy 10/10. Tốc độ: trung bình ~0,15–0,25 s/nước,
   tối đa ~0,7 s (máy test) — dưới giới hạn 10 s/nước.
-- Mock env end-to-end: 2 ván × 2 dạng protocol, 46 nước, 0 nước lỗi.
+- Trial practice local vs env thật: trial-0 Elo 590, trial-1 Elo 620, 24 ván đủ, 0 lỗi.
